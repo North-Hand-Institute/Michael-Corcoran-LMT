@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 
 const BOOKING_URL = 'https://www.vagaro.com/michaelcorcoranlmt/book-now'
+const GIFT_URL = 'https://www.vagaro.com/michaelcorcoranlmt/gift-certificates'
 const CE_SITE_URL = 'https://northhandinstitute.org'
 
 export default function Nav() {
@@ -19,6 +20,11 @@ export default function Nav() {
   return (
     <>
       <style>{`
+        @media (max-width: 1180px) {
+          .nav-links-desktop { gap: 1rem !important; }
+          .nav-links-desktop a { letter-spacing: 0.12em !important; }
+          .nav-gift-desktop { display: none !important; }
+        }
         @media (max-width: 768px) {
           .nav-links-desktop { display: none !important; }
           .nav-book-desktop { display: none !important; }
@@ -47,7 +53,7 @@ export default function Nav() {
         </a>
 
         {/* Desktop links */}
-        <ul className="nav-links-desktop" style={{ display: 'flex', gap: '2rem', listStyle: 'none', alignItems: 'center' }}>
+        <ul className="nav-links-desktop" style={{ display: 'flex', gap: '1.5rem', listStyle: 'none', alignItems: 'center' }}>
           {links.map(item => (
             <li key={item}>
               <a href={`#${item.toLowerCase()}`} style={{
@@ -73,10 +79,21 @@ export default function Nav() {
             <a className="nav-book-desktop" href={BOOKING_URL} target="_blank" rel="noopener noreferrer" style={{
               textDecoration: 'none', background: '#c9572a', color: '#f5edd8',
               padding: '0.6rem 1.4rem', fontSize: '0.68rem', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 500,
+              whiteSpace: 'nowrap', display: 'inline-block',
             }}
               onMouseEnter={e => (e.currentTarget.style.background = '#b84a20')}
               onMouseLeave={e => (e.currentTarget.style.background = '#c9572a')}
             >Book Now</a>
+          </li>
+          <li>
+            <a className="nav-book-desktop nav-gift-desktop" href={GIFT_URL} target="_blank" rel="noopener noreferrer" style={{
+              textDecoration: 'none', color: '#f5edd8', whiteSpace: 'nowrap',
+              border: '1px solid #c9572a', padding: '0.55rem 1.1rem',
+              fontSize: '0.68rem', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 500,
+            }}
+              onMouseEnter={e => (e.currentTarget.style.background = 'rgba(201,87,42,0.2)')}
+              onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+            >Gift Certificates</a>
           </li>
         </ul>
 
@@ -131,6 +148,14 @@ export default function Nav() {
             letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 500,
           }}
         >Book Now</a>
+        <a href={GIFT_URL} target="_blank" rel="noopener noreferrer"
+          onClick={() => setMenuOpen(false)}
+          style={{
+            margin: '0.5rem 2rem 0.5rem', padding: '0.9rem', textAlign: 'center', textDecoration: 'none',
+            border: '1px solid #c9572a', color: '#f5edd8', fontSize: '0.8rem',
+            letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 500,
+          }}
+        >Gift Certificates</a>
       </div>
     </>
   )

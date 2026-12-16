@@ -1,5 +1,6 @@
 'use client'
 const BOOKING_URL = 'https://www.vagaro.com/michaelcorcoranlmt/book-now'
+const GIFT_URL = 'https://www.vagaro.com/michaelcorcoranlmt/gift-certificates'
 
 const MODALITIES = ['Shiatsu', 'Ashiatsu', 'Thai Massage', 'Cupping', 'Myofascial', 'Deep Tissue', 'Trigger Point']
 
@@ -64,6 +65,14 @@ export default function Hero() {
             alignSelf: 'flex-start',
           }}>
             Book an Appointment
+          </a>
+          <a href={GIFT_URL} target="_blank" rel="noopener noreferrer" style={{
+            display: 'inline-block', marginTop: '1rem', padding: '0.85rem 2.4rem',
+            border: '1px solid #c9572a', color: '#f5edd8', textDecoration: 'none',
+            fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 500,
+            alignSelf: 'flex-start',
+          }}>
+            Buy a Gift Certificate
           </a>
         </div>
 
